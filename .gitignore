@@ -1,0 +1,9 @@
+# Anything that isn’t pure config
+*.local
+.bash_history
+.lesshst
+.cache/
+.ssh/
+*~
+*.swp
+.DS_Store

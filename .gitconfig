@@ -1,0 +1,4 @@
+[init]
+	defaultBranch = mainline
+[core]
+	excludesFile = /home/dylan/.config/git/ignore
