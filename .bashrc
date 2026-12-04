@@ -2,6 +2,13 @@
 # see /usr/share/doc/bash/examples/startup-files (in the package bash-doc)
 # for examples
 
+# tmux only emits UTF-8 when LANG/LC_CTYPE/LC_ALL names a UTF-8 locale.
+# With none set, the client stays client_utf8=0 and Grok's box drawing
+# and icons are rewritten into garbage on the outer terminal.
+if [ -z "${LC_ALL:-}${LC_CTYPE:-}${LANG:-}" ]; then
+    export LANG=C.UTF-8
+fi
+
 # If not running interactively, don't do anything
 case $- in
     *i*) ;;
@@ -117,6 +124,11 @@ if ! shopt -oq posix; then
 fi
 
 
+
+if [ -d "$HOME/.local/bin" ] && [[ ":$PATH:" != *":$HOME/.local/bin:"* ]]; then
+    PATH="$HOME/.local/bin:$PATH"
+fi
+. "$HOME/.cargo/env"
 
 # >>> grok installer >>>
 export PATH="$HOME/.grok/bin:$PATH"
