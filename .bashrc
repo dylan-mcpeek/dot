@@ -15,6 +15,10 @@ case $- in
       *) return;;
 esac
 
+# A shell that was already open when LANG was added still starts tmux
+# with client_utf8=0. -u forces UTF-8 output for Grok's icons.
+alias tmux='command tmux -u'
+
 # don't put duplicate lines or lines starting with space in the history.
 # See bash(1) for more options
 HISTCONTROL=ignoreboth
